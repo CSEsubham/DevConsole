@@ -17,10 +17,10 @@ export default function AuthPage({ onLogin, theme }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   
-  // FIX #4: State for 2FA code
+  
   const [twoFactorCode, setTwoFactorCode] = useState('');
   
-  // FIX #1: State to track if Jira is connected
+  
   const [isJiraConnected, setIsJiraConnected] = useState(false);
 
   const CardClass = isDark ? 'bg-black/40 border-white/10 text-white' : 'bg-white/70 border-gray-200 text-gray-900';
@@ -30,27 +30,25 @@ export default function AuthPage({ onLogin, theme }) {
 
   const handleManualAuth = (e) => {
     e.preventDefault();
-    // Simulate successful login/registration
-    setCurrentStep(2); // Move to 2FA step
+    setCurrentStep(2); 
   };
 
-  // FIX #3: Generic handler for Step 1 OAuth buttons
+  
   const handleOAuthLogin = () => {
-    // Simulate OAuth success
     setCurrentStep(2);
   };
 
   const handle2FAComplete = () => {
-    // Move to the Onboarding/Setup step (Step 3)
+    
     setCurrentStep(3);
   };
 
-  // FIX #2: Handle Jira Connection in Step 3
+  
   const handleConnectJira = () => {
     setIsJiraConnected(true);
   };
 
-  // FIX #1: Enforce Jira Requirement
+  
   const handleFinishSetup = () => {
     if (!isJiraConnected) {
         alert("You must authorize Jira access to continue.");
@@ -91,7 +89,7 @@ export default function AuthPage({ onLogin, theme }) {
             <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               {/* OAUTH SECTION */}
               <div className="space-y-3 mb-6">
-                {/* FIX #3: Added onClick handlers */}
+                
                 <OAuthButton icon={<Github size={20} />} label="Continue with GitHub" isDark={isDark} onClick={handleOAuthLogin} />
                 <OAuthButton icon={<GitBranch size={20} />} label="Continue with Bitbucket" isDark={isDark} onClick={handleOAuthLogin} />
                 <OAuthButton icon={<Users size={20} />} label="Continue with Jira" isDark={isDark} onClick={handleOAuthLogin} />
@@ -166,7 +164,7 @@ export default function AuthPage({ onLogin, theme }) {
               </p>
               
               <div className="space-y-4">
-                {/* FIX #2: Added onClick handler for Jira */}
+                
                 <OAuthButton 
                   icon={isJiraConnected ? <Check size={20} className="text-green-500"/> : <Zap size={20} />} 
                   label={isJiraConnected ? "Jira Authorized" : "1. Authorize Jira Access (Required)"}
@@ -175,7 +173,7 @@ export default function AuthPage({ onLogin, theme }) {
                   onClick={handleConnectJira}
                 />
                 
-                {/* Added Bitbucket here as requested */}
+                
                 <OAuthButton 
                   icon={<Github size={20} />} 
                   label="2. Connect GitHub/GitLab Repo" 
@@ -192,7 +190,7 @@ export default function AuthPage({ onLogin, theme }) {
                 />
               </div>
 
-              {/* FIX #1: Button Logic updated */}
+              
               <motion.button 
                 whileHover={{ scale: 1.05 }}
                 onClick={handleFinishSetup} 
@@ -205,16 +203,14 @@ export default function AuthPage({ onLogin, theme }) {
               </motion.button>
             </motion.div>
           
-          ) : null} {/* Fallback for ternary chain */}
+          ) : null} 
         </AnimatePresence>
       </motion.div>
     </div>
   );
 }
 
-// --- SUB-COMPONENTS ---
 
-// FIX #5: Added onClick prop and type="button"
 function OAuthButton({ icon, label, isDark, status, onClick }) {
   const StatusText = status === 'Required' 
     ? <span className="text-xs font-semibold text-red-400">REQUIRED</span> 
@@ -252,7 +248,7 @@ function InputGroup({ icon, label, type, value, onChange, InputClass, isDark, ..
                 <input
                     type={type}
                     value={value}
-                    // Fix: Directly passing value to parent state setter
+                    
                     onChange={(e) => onChange && onChange(e.target.value)}
                     className={`w-full pl-10 pr-4 p-3 rounded-xl focus:ring-purple-500 focus:border-purple-500 transition ${InputClass}`}
                     required
